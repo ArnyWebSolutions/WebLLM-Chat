@@ -8,9 +8,9 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
  */
 type WebLLM = typeof import('@mlc-ai/web-llm');
 async function loadWebLLM(): Promise<WebLLM> {
-  // Use esm.run to fetch ESM in the browser
-  const mod = await import('https://esm.run/@mlc-ai/web-llm');
-  return mod as unknown as WebLLM;
+  // Let Next/Webpack handle this as a normal package (client-only)
+  const mod = await import('@mlc-ai/web-llm');
+  return mod;
 }
 
 type Msg = { role: 'user' | 'assistant' | 'sys', content: string };
