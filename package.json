@@ -1,17 +1,18 @@
 {
   "name": "webllm-nextjs-vercel",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "echo 1 && next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
     "next": "14.2.10",
     "react": "18.3.1",
-    "react-dom": "18.3.1"
+    "react-dom": "18.3.1",
+    "@mlc-ai/web-llm": "^0.2.45"
   },
   "devDependencies": {
     "@types/react": "18.3.5",
