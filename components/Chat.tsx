@@ -11,9 +11,12 @@ type WebLLM = typeof import('@mlc-ai/web-llm');
  */
 async function loadWebLLM(): Promise<WebLLM> {
   try {
-    // Try local package first (works if you later add it)
-    const mod = await import('@mlc-ai/web-llm');
-    return mod;
+    // Try local package first -- Runtime fetch from your vendored files under /public
+    const mod = await import(
+    /* webpackIgnore: true */
+    '/vendor/web-llm/index.mjs'   // adjust if your entry file name differs
+  );
+  return mod as unknown as WebLLM;
   } catch {
     // Fallback: runtime import from CDN (bypasses webpack)
     const mod = await (0, eval)('import("https://esm.run/@mlc-ai/web-llm")');
