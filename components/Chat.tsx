@@ -2,16 +2,25 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 
+
+type WebLLM = typeof import('@mlc-ai/web-llm');
+
 /**
  * WebLLM is loaded dynamically from an ESM CDN at runtime (client-only).
  * We avoid importing at module scope to keep SSR bundles clean.
  */
-type WebLLM = typeof import('@mlc-ai/web-llm');
 async function loadWebLLM(): Promise<WebLLM> {
-  // Let Next/Webpack handle this as a normal package (client-only)
-  const mod = await import('@mlc-ai/web-llm');
-  return mod;
+  try {
+    // Try local package first (works if you later add it)
+    const mod = await import('@mlc-ai/web-llm');
+    return mod;
+  } catch {
+    // Fallback: runtime import from CDN (bypasses webpack)
+    const mod = await (0, eval)('import("https://esm.run/@mlc-ai/web-llm")');
+    return mod as unknown as WebLLM;
+  }
 }
+
 
 type Msg = { role: 'user' | 'assistant' | 'sys', content: string };
 
