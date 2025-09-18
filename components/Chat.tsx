@@ -13,9 +13,9 @@ async function loadWebLLM(): Promise<WebLLM> {
   try {
     // Try local package first -- Runtime fetch from your vendored files under /public
     const mod = await import(
-    /* webpackIgnore: true */
-    '/vendor/web-llm/index.mjs'   // adjust if your entry file name differs
-  );
+      /* webpackIgnore: true */
+      '/vendor/web-llm/lib/index.js'   // adjust if your entry file name differs
+    );
   return mod as unknown as WebLLM;
   } catch {
     // Fallback: runtime import from CDN (bypasses webpack)
