@@ -1,15 +1,15 @@
 {
   "name": "webllm-nextjs-vercel",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
-    "postinstall": "mkdir -p public/vendor/web-llm && tar -xzf ./mlc-ai-web-llm-0.2.45.tgz -C public/vendor/web-llm --strip-components=1 package/lib",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
+    "@mlc-ai/web-llm": "^0.2.45",
     "next": "14.2.10",
     "react": "18.3.1",
     "react-dom": "18.3.1"
